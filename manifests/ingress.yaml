@@ -1,0 +1,34 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: httpd-sample
+  namespace: sample-app
+  labels:
+    app: httpd-sample
+    app.kubernetes.io/name: httpd-sample
+    app.kubernetes.io/component: web
+  annotations:
+    # For NGINX Ingress Controller
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+    nginx.ingress.kubernetes.io/force-ssl-redirect: "true"
+    # For cert-manager (optional - for automatic TLS certificates)
+    # cert-manager.io/cluster-issuer: "letsencrypt-prod"
+spec:
+  ingressClassName: nginx  # Change based on your ingress controller
+  tls:
+  - hosts:
+    - httpd-sample.example.com  # Change to your domain
+    secretName: httpd-sample-tls  # TLS certificate secret
+  rules:
+  - host: httpd-sample.example.com  # Change to your domain
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: httpd-sample
+            port:
+              number: 8080
+
+# Made with Bob

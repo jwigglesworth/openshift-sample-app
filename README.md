@@ -2,6 +2,8 @@
 
 A sample HTTPD web application deployed on OpenShift with complete Kubernetes manifests and automated deployment configuration.
 
+> **✨ Kubernetes Compatible:** This application works on both OpenShift and standard Kubernetes clusters. See [`KUBERNETES.md`](KUBERNETES.md) for Kubernetes-specific deployment instructions.
+
 ## 🚀 Overview
 
 This project demonstrates a production-ready deployment of an Apache HTTPD web server on OpenShift, featuring:
@@ -45,6 +47,27 @@ This project demonstrates a production-ready deployment of an Apache HTTPD web s
 │  (HTTPS Access) │
 └─────────────────┘
 ```
+
+## 🔄 Platform Compatibility
+
+This application is designed to work on both **OpenShift** and **standard Kubernetes** clusters:
+
+### OpenShift Deployment
+- Uses [`manifests/route.yaml`](manifests/route.yaml) for external access
+- Built-in TLS termination
+- Follow instructions in this README
+
+### Kubernetes Deployment
+- Uses [`manifests/ingress.yaml`](manifests/ingress.yaml) for external access
+- Requires ingress controller (NGINX, Traefik, etc.)
+- See [`KUBERNETES.md`](KUBERNETES.md) for detailed instructions
+
+**Compatible Resources:**
+- ✅ [`deployment.yaml`](manifests/deployment.yaml) - Works on both platforms
+- ✅ [`service.yaml`](manifests/service.yaml) - Works on both platforms
+- ✅ [`configmap.yaml`](manifests/configmap.yaml) - Works on both platforms
+- 🔀 [`route.yaml`](manifests/route.yaml) - OpenShift only
+- 🔀 [`ingress.yaml`](manifests/ingress.yaml) - Kubernetes only
 
 ## 📁 Project Structure
 
