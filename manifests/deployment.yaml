@@ -1,0 +1,61 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: httpd-sample
+  namespace: sample-app
+  labels:
+    app: httpd-sample
+    app.kubernetes.io/name: httpd-sample
+    app.kubernetes.io/component: web
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: httpd-sample
+  template:
+    metadata:
+      labels:
+        app: httpd-sample
+        app.kubernetes.io/name: httpd-sample
+        app.kubernetes.io/component: web
+    spec:
+      containers:
+      - name: httpd
+        image: registry.access.redhat.com/ubi8/httpd-24:latest
+        ports:
+        - containerPort: 8080
+          protocol: TCP
+          name: http
+        - containerPort: 8443
+          protocol: TCP
+          name: https
+        resources:
+          requests:
+            memory: "128Mi"
+            cpu: "100m"
+          limits:
+            memory: "256Mi"
+            cpu: "200m"
+        livenessProbe:
+          httpGet:
+            path: /
+            port: 8080
+          initialDelaySeconds: 30
+          periodSeconds: 10
+          timeoutSeconds: 3
+        readinessProbe:
+          httpGet:
+            path: /
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 5
+          timeoutSeconds: 3
+        volumeMounts:
+        - name: httpd-content
+          mountPath: /var/www/html
+      volumes:
+      - name: httpd-content
+        configMap:
+          name: httpd-content
+
+# Made with Bob

@@ -1,0 +1,22 @@
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: httpd-sample
+  namespace: sample-app
+  labels:
+    app: httpd-sample
+    app.kubernetes.io/name: httpd-sample
+    app.kubernetes.io/component: web
+spec:
+  to:
+    kind: Service
+    name: httpd-sample
+    weight: 100
+  port:
+    targetPort: http
+  tls:
+    termination: edge
+    insecureEdgeTerminationPolicy: Redirect
+  wildcardPolicy: None
+
+# Made with Bob

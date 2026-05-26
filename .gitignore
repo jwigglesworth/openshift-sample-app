@@ -1,0 +1,43 @@
+# OpenShift and Kubernetes
+*.kubeconfig
+kubeconfig
+.kube/
+
+# Secrets and sensitive data
+*.key
+*.pem
+*.crt
+secrets/
+*.secret
+
+# IDE and Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Build artifacts
+dist/
+build/
+target/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# OS files
+Thumbs.db
+
+# Made with Bob
